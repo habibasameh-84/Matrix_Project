@@ -2,5 +2,8 @@
 
 class Complex
 {
+private:
+public:
+    bool isSquare();
 
 };

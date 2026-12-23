@@ -1,9 +1,52 @@
-#include <cmath>
+#ifndef MATRIX_H
+#define MATRIX_H
+#include <string>
 
-class Complex
-{
+const int MAX_SIZE = 100;
+
+class Complex {
 private:
+    float re, im;
 public:
-    bool isSquare();
-
+    Complex(float r = 0, float i = 0);
+    float real() const;
+    float imag() const;
+    Complex operator+(const Complex& o) const;
+    Complex operator-(const Complex& o) const;
+    Complex operator*(const Complex& o) const;
+    Complex operator/(const Complex& o) const;
+    float magnitude() const;
+    bool parse(const std::string& s);
+    std::string toString() const;
 };
+
+class Matrix {
+private:
+    float re[MAX_SIZE][MAX_SIZE];
+    float im[MAX_SIZE][MAX_SIZE];
+    int rows, cols;
+    Complex get(int r, int c) const;
+    void set(int r, int c, const Complex& value);
+    void swapRows(int a, int b);
+public:
+    Matrix();
+    bool parse(const std::string& s);
+    void print() const;
+    bool isSquare() const;
+
+    // false means the caller prints ERROR
+    bool add(const Matrix& b, Matrix& result) const;
+    bool subtract(const Matrix& b, Matrix& result) const;
+    bool multiply(const Matrix& b, Matrix& result) const;
+    bool divide(const Matrix& b, Matrix& result) const;
+    bool power(int x, Matrix& result) const;
+    void transpose(Matrix& result) const;
+    bool determinant(Complex& result) const;
+    bool inverse(Matrix& result) const;
+};
+
+bool parsePower(const std::string& s, int& x);
+bool runOperation(const Matrix& a, char op);
+void printError();
+
+#endif

@@ -7,6 +7,7 @@ class Complex {
 private:
     float re, im;
 public:
+    Complex();
     Complex(float r = 0, float i = 0);
     float real() const;
     float imag() const;

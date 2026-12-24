@@ -1,5 +1,4 @@
-#ifndef MATRIX_H
-#define MATRIX_H
+#pragma once
 #include <string>
 
 const int MAX_SIZE = 100;
@@ -16,23 +15,28 @@ public:
     Complex operator*(const Complex& o) const;
     Complex operator/(const Complex& o) const;
     float magnitude() const;
+    bool isZero() const;
     bool parse(const std::string& s);
     std::string toString() const;
 };
 
 class Matrix {
 private:
-    float re[MAX_SIZE][MAX_SIZE];
-    float im[MAX_SIZE][MAX_SIZE];
+    float real[MAX_SIZE][MAX_SIZE];
+    float imag[MAX_SIZE][MAX_SIZE];
     int rows, cols;
-    Complex get(int r, int c) const;
-    void set(int r, int c, const Complex& value);
     void swapRows(int a, int b);
 public:
     Matrix();
+    void setSize(int r, int c);
+    Complex get(int r, int c) const;
+    void set(int r, int c, const Complex& value);
+
     bool parse(const std::string& s);
-    void print() const;
+    void printMatrix() const;
     bool isSquare() const;
+    bool sameSize(const Matrix& b) const;
+    bool canMultiply(const Matrix& b) const;
 
     // false means the caller prints ERROR
     bool add(const Matrix& b, Matrix& result) const;
@@ -45,6 +49,7 @@ public:
     bool inverse(Matrix& result) const;
 };
 
+std::string formatFloat(float v);
 bool parsePower(const std::string& s, int& x);
 bool runOperation(const Matrix& a, char op);
 void printError();

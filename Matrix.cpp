@@ -140,3 +140,47 @@ bool Matrix::power(int x, Matrix& result) const {
 // malak part ends
 
 void printError() { cout << "ERROR" << endl; }
+
+
+bool Matrix::parse(const std::string& s) {
+    if (s.size() < 2 || s[0] != '[' || s[s.size() - 1] != ']')
+        return false;
+
+    std::string item = "";
+    int r = 0, c = 0, width = 0;
+
+    for (int i = 1; i < (int)s.size(); i++) {
+        bool last = (i == (int)s.size() - 1);
+
+        if (!last && s[i] != ' ' && s[i] != ';') {
+            item += s[i];
+            continue;
+        }
+
+        if (item == "" || r >= MAX_SIZE || c >= MAX_SIZE)
+            return false;
+
+        Complex value(0, 0);
+        if (!value.parse(item))
+            return false;
+
+        real[r][c] = value.real();
+        imag[r][c] = value.imag();
+        c++;
+        item = "";
+
+        if (last || s[i] == ';') {
+            if (r == 0) width = c;
+            else if (c != width) return false;
+            r++;
+            c = 0;
+        }
+    }
+
+    rows = r;
+    cols = width;
+    return true;
+}
+
+
+

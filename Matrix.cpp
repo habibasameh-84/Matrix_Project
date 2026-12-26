@@ -153,7 +153,7 @@ bool Matrix::multiply(const Matrix& b, Matrix& result) const {
 }
 
 bool Matrix::power(int x, Matrix& result) const {
-    if (!isSquare() || x < 0) return false;
+    if (!isSquare() || x <= 0) return false;
 
     // Start with the identity matrix, which is also the answer for x = 0
     Matrix answer;

@@ -295,5 +295,166 @@ void Matrix::transpose(Matrix& result) const {
 }
 //End of Haneen's part
 
+// Reem's part (determinant)
+#include <algorithm>
+#include <limits>
+#include <vector>
+
+namespace {
+
+    // Temporary complex number used only inside determinant calculations.
+    // The team's Complex class and matrix elements still use float.
+    class DetComplex {
+    public:
+        double re, im;
+
+        DetComplex(double r = 0.0, double i = 0.0) : re(r), im(i) {}
+
+        double magnitude() const {
+            return hypot(re, im);
+        }
+
+        DetComplex operator-(const DetComplex& b) const {
+            return DetComplex(re - b.re, im - b.im);
+        }
+
+        DetComplex operator*(const DetComplex& b) const {
+            return DetComplex(re * b.re - im * b.im,
+                re * b.im + im * b.re);
+        }
+
+        DetComplex operator/(const DetComplex& b) const {
+            // Scaling prevents overflow/underflow when squaring the divisor.
+            double s = max(fabs(b.re), fabs(b.im));
+            double r = b.re / s, i = b.im / s;
+            double a = re / s, c = im / s;
+            double d = r * r + i * i;
+
+            return DetComplex((a * r + c * i) / d,
+                (c * r - a * i) / d);
+        }
+
+        DetComplex scaled(int e) const {
+            return DetComplex(ldexp(re, e), ldexp(im, e));
+        }
+    };
+}
+
+bool Matrix::determinant(Complex& result) const {
+
+    if (rows < 1 || rows > MAX_SIZE || rows != cols)
+        return false;
+
+    int n = rows;
+
+    // Work on a copy, using double to reduce numerical error.
+    vector<vector<DetComplex>> a(n, vector<DetComplex>(n));
+    vector<vector<double>> scale(n, vector<double>(n));
+
+    bool hermitian = true;
+
+    for (int r = 0; r < n; ++r) {
+        for (int c = 0; c < n; ++c) {
+            Complex value = get(r, c);
+
+            if (!isfinite(value.real()) || !isfinite(value.imag()))
+                return false;
+
+            a[r][c] = DetComplex(value.real(), value.imag());
+            scale[r][c] = a[r][c].magnitude();
+
+            if (real[r][c] != real[c][r] ||
+                imag[r][c] != -imag[c][r])
+                hermitian = false;
+        }
+    }
+
+    DetComplex det(1.0);
+
+    int exponent = 0;
+
+    double tolerance =
+        8.0 * n * numeric_limits<double>::epsilon();
+
+    for (int c = 0; c < n; ++c) {
+
+        // 1. Choose the largest pivot in the current column.
+        int p = c;
+
+        for (int r = c + 1; r < n; ++r)
+            if (a[r][c].magnitude() > a[p][c].magnitude())
+                p = r;
+
+        double m = a[p][c].magnitude();
+
+        // A relative zero check avoids rejecting an ordinary small pivot.
+        if (m == 0.0 ||
+            (scale[p][c] > 0.0 &&
+                m / scale[p][c] <= tolerance)) {
+
+            result = Complex(0);
+            return true;
+        }
+
+        // 2. Swap rows if needed and reverse the determinant sign.
+        if (p != c) {
+            swap(a[p], a[c]);
+            swap(scale[p], scale[c]);
+            det = DetComplex(-det.re, -det.im);
+        }
+
+        // 3. Multiply the determinant by the pivot.
+        // Track powers of two separately to keep the product in range.
+        int e;
+
+        frexp(max(fabs(a[c][c].re), fabs(a[c][c].im)), &e);
+
+        det = det * a[c][c].scaled(-e);
+        exponent += e;
+
+        frexp(max(fabs(det.re), fabs(det.im)), &e);
+
+        det = det.scaled(-e);
+        exponent += e;
+
+        // 4. Eliminate the entries below the pivot.
+        for (int r = c + 1; r < n; ++r) {
+
+            if (a[r][c].magnitude() == 0.0)
+                continue;
+
+            DetComplex factor = a[r][c] / a[c][c];
+
+            for (int j = c + 1; j < n; ++j) {
+
+                a[r][j] = a[r][j] - factor * a[c][j];
+
+                // Track cancellation scale for the relative zero check.
+                scale[r][j] += factor.magnitude() * scale[c][j];
+            }
+
+            a[r][c] = DetComplex();
+        }
+    }
+
+    // 5. Restore the determinant's exponent and convert back to float.
+    double r = ldexp(det.re, exponent);
+    double i = hermitian ? 0.0 : ldexp(det.im, exponent);
+
+    double limit = numeric_limits<float>::max();
+
+    if (!isfinite(r) || !isfinite(i) ||
+        fabs(r) > limit || fabs(i) > limit)
+        return false;
+
+    result = Complex(static_cast<float>(r), static_cast<float>(i));
+
+    if (result.real() == 0.0f && result.imag() == 0.0f &&
+        (r != 0.0 || i != 0.0 || det.magnitude() != 0.0))
+        return false;
+
+    return true;
+}
+// End of Reem's part
 
 

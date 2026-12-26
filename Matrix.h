@@ -8,6 +8,7 @@ private:
     float re, im;
 public:
     Complex();
+    Complex(float r);
     Complex(float r, float i);
     float real() const;
     float imag() const;

@@ -3,6 +3,10 @@
 #include <sstream>
 #include <iomanip>
 #include <cmath>
+#include <cstdlib>
+#include <algorithm>
+#include <limits>
+#include <vector>
 using namespace std;
 
 Complex::Complex() {
@@ -91,6 +95,8 @@ void Matrix::printMatrix() const {
     cout << ']' << endl;
 }
 
+void printError() { cout << "ERROR" << endl; }
+
 bool runOperation(const Matrix& a, char op) {
     Matrix b, result;
     string line;
@@ -134,7 +140,6 @@ bool runOperation(const Matrix& a, char op) {
 }
 
 // malak part starts multiplication and power
-
 bool Matrix::multiply(const Matrix& b, Matrix& result) const {
     if (!canMultiply(b)) return false;
 
@@ -159,7 +164,7 @@ bool Matrix::multiply(const Matrix& b, Matrix& result) const {
 bool Matrix::power(int x, Matrix& result) const {
     if (!isSquare() || x <= 0) return false;
 
-    // Start with the identity matrix, which is also the answer for x = 0
+    // Start with the identity matrix
     Matrix answer;
     answer.setSize(rows, cols);
     for (int i = 0; i < rows; i++) {
@@ -183,16 +188,23 @@ bool Matrix::power(int x, Matrix& result) const {
     result = answer;
     return true;
 }
+
+bool parsePower(const string& s, int& x) {
+    if (s.empty() || s.size() > 9 ||
+        s.find_first_not_of("0123456789") != string::npos)
+        return false;
+    x = atoi(s.c_str());
+    return x > 0;
+}
+
 // malak part ends
 
-void printError() { cout << "ERROR" << endl; }
-
 //Shahd's part
-bool Matrix::parse(const std::string& s) {
+bool Matrix::parse(const string& s) {
     if (s.size() < 2 || s[0] != '[' || s[s.size() - 1] != ']')
         return false;
 
-    std::string item = "";
+    string item = "";
     int r = 0, c = 0, width = 0;
 
     for (int i = 1; i < (int)s.size(); i++) {
@@ -227,16 +239,15 @@ bool Matrix::parse(const std::string& s) {
     cols = width;
     return true;
 }
-#include <cstdlib>
 
-static bool readNumber(const std::string& t, float& v) {
+static bool readNumber(const string& t, float& v) {
     char* end;
-    v = std::strtod(t.c_str(), &end);
+    v = strtod(t.c_str(), &end);
     return !t.empty() && end != t.c_str() && *end == '\0';
 }
 
-bool Complex::parse(const std::string& s) {
-    if (s.empty() || s.find_first_not_of("0123456789.+-i") != std::string::npos)
+bool Complex::parse(const string& s) {
+    if (s.empty() || s.find_first_not_of("0123456789.+-i") != string::npos)
         return false;
 
     if (s[s.size() - 1] != 'i') {
@@ -244,10 +255,10 @@ bool Complex::parse(const std::string& s) {
         return readNumber(s, re);
     }
 
-    std::string body = s.substr(0, s.size() - 1);
-    std::string a = "0", b = body;
+    string body = s.substr(0, s.size() - 1);
+    string a = "0", b = body;
     size_t k = body.find_last_of("+-");
-    if (k != std::string::npos && k > 0) {
+    if (k != string::npos && k > 0) {
         a = body.substr(0, k);
         b = body.substr(k);
     }
@@ -256,6 +267,7 @@ bool Complex::parse(const std::string& s) {
 
     return readNumber(a, re) && readNumber(b, im);
 }
+
 //End of Shahd's part
 //Haneen's part (add, subtract, transpose)
 bool Matrix::add(const Matrix& b, Matrix& result) const {
@@ -293,17 +305,14 @@ void Matrix::transpose(Matrix& result) const {
     }
     result = temp;
 }
+
 //End of Haneen's part
 
 // Reem's part (determinant)
-#include <algorithm>
-#include <limits>
-#include <vector>
-
 namespace {
 
-    // Temporary complex number used only inside determinant calculations.
-    // The team's Complex class and matrix elements still use float.
+    // Complex number made of two doubles (more accurate than float),
+    // used inside determinant and inverse calculations.
     class DetComplex {
     public:
         double re, im;
@@ -455,11 +464,12 @@ bool Matrix::determinant(Complex& result) const {
 
     return true;
 }
+
 // End of Reem's part
 
 // Salma's part (inverse and divide)
-// Number is a complex number made of two doubles (more accurate than float)
-typedef std::complex<double> Number;
+// Number is a complex number made of two doubles (DetComplex from above)
+typedef DetComplex Number;
 
 // swap row a and row b
 static void exchange(Number M[MAX_SIZE][MAX_SIZE], int a, int b, int n) {
@@ -505,7 +515,7 @@ bool Matrix::inverse(Matrix& result) const {
         // find the row with the largest pivot
         int best = k;
         for (int i = k + 1; i < n; i++) {
-            if (std::abs(work[i][k]) > std::abs(work[best][k]))
+            if (work[i][k].magnitude() > work[best][k].magnitude())
                 best = i;
         }
 
@@ -515,7 +525,7 @@ bool Matrix::inverse(Matrix& result) const {
             if (get(i, k).magnitude() > biggest)
                 biggest = get(i, k).magnitude();
         }
-        if (std::abs(work[best][k]) <= 1e-12 * biggest)
+        if (work[best][k].magnitude() <= 1e-12 * biggest)
             return false;   // it is zero, no inverse
 
         // swap it with row k
@@ -541,13 +551,13 @@ bool Matrix::inverse(Matrix& result) const {
     result.setSize(n, n);
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
-            double re = res[i][j].real();
-            double im = res[i][j].imag();
+            double re = res[i][j].re;
+            double im = res[i][j].im;
 
             // too big to be stored in a float
-            if (!std::isfinite(re) || !std::isfinite(im) ||
-                std::abs(re) > std::numeric_limits<float>::max() ||
-                std::abs(im) > std::numeric_limits<float>::max())
+            if (!isfinite(re) || !isfinite(im) ||
+                fabs(re) > numeric_limits<float>::max() ||
+                fabs(im) > numeric_limits<float>::max())
                 return false;
 
             result.set(i, j, Complex((float)re, (float)im));
@@ -566,4 +576,3 @@ bool Matrix::divide(const Matrix& b, Matrix& result) const {
         return false;
     return multiply(inv, result);
 }
-// End of Salma's part

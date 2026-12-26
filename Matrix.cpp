@@ -223,6 +223,35 @@ bool Matrix::parse(const std::string& s) {
     cols = width;
     return true;
 }
+#include <cstdlib>
+
+static bool readNumber(const std::string& t, float& v) {
+    char* end;
+    v = std::strtod(t.c_str(), &end);
+    return !t.empty() && end != t.c_str() && *end == '\0';
+}
+
+bool Complex::parse(const std::string& s) {
+    if (s.empty() || s.find_first_not_of("0123456789.+-i") != std::string::npos)
+        return false;
+
+    if (s[s.size() - 1] != 'i') {
+        im = 0;
+        return readNumber(s, re);
+    }
+
+    std::string body = s.substr(0, s.size() - 1);
+    std::string a = "0", b = body;
+    size_t k = body.find_last_of("+-");
+    if (k != std::string::npos && k > 0) {
+        a = body.substr(0, k);
+        b = body.substr(k);
+    }
+    if (b == "" || b == "+" || b == "-")
+        b += "1";
+
+    return readNumber(a, re) && readNumber(b, im);
+}
 //End of Shahd's part
 //Haneen's part (add, subtract, transpose)
 bool Matrix::add(const Matrix& b, Matrix& result) const {

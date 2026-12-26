@@ -457,4 +457,113 @@ bool Matrix::determinant(Complex& result) const {
 }
 // End of Reem's part
 
+// Salma's part (inverse and divide)
+// Number is a complex number made of two doubles (more accurate than float)
+typedef std::complex<double> Number;
 
+// swap row a and row b
+static void exchange(Number M[MAX_SIZE][MAX_SIZE], int a, int b, int n) {
+    for (int j = 0; j < n; j++) {
+        Number temp = M[a][j];
+        M[a][j] = M[b][j];
+        M[b][j] = temp;
+    }
+}
+
+// divide every number in one row by x
+static void divideRow(Number M[MAX_SIZE][MAX_SIZE], int row, Number x, int n) {
+    for (int j = 0; j < n; j++)
+        M[row][j] = M[row][j] / x;
+}
+
+// row i = row i - x * row k
+static void subtractRow(Number M[MAX_SIZE][MAX_SIZE], int i, int k, Number x, int n) {
+    for (int j = 0; j < n; j++)
+        M[i][j] = M[i][j] - x * M[k][j];
+}
+
+bool Matrix::inverse(Matrix& result) const {
+    if (!isSquare() || rows < 1 || rows > MAX_SIZE)
+        return false;
+    int n = rows;
+
+    // static: big arrays are kept outside the stack
+    static Number work[MAX_SIZE][MAX_SIZE];  // copy of A
+    static Number res[MAX_SIZE][MAX_SIZE];   // starts as identity matrix
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            work[i][j] = Number(real[i][j], imag[i][j]);
+            if (i == j)
+                res[i][j] = 1;
+            else
+                res[i][j] = 0;
+        }
+    }
+
+    for (int k = 0; k < n; k++) {
+        // find the row with the largest pivot
+        int best = k;
+        for (int i = k + 1; i < n; i++) {
+            if (std::abs(work[i][k]) > std::abs(work[best][k]))
+                best = i;
+        }
+
+        // biggest number that was in column k of A
+        double biggest = 0;
+        for (int i = 0; i < n; i++) {
+            if (get(i, k).magnitude() > biggest)
+                biggest = get(i, k).magnitude();
+        }
+        if (std::abs(work[best][k]) <= 1e-12 * biggest)
+            return false;   // it is zero, no inverse
+
+        // swap it with row k
+        exchange(work, k, best, n);
+        exchange(res, k, best, n);
+
+        // step 3: make the pivot = 1
+        Number pivot = work[k][k];
+        divideRow(work, k, pivot, n);
+        divideRow(res, k, pivot, n);
+
+        // step 4: make the rest of the column = 0
+        for (int i = 0; i < n; i++) {
+            if (i != k) {
+                Number x = work[i][k];
+                subtractRow(work, i, k, x, n);
+                subtractRow(res, i, k, x, n);
+            }
+        }
+    }
+
+    // copy the answer to result as float
+    result.setSize(n, n);
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            double re = res[i][j].real();
+            double im = res[i][j].imag();
+
+            // too big to be stored in a float
+            if (!std::isfinite(re) || !std::isfinite(im) ||
+                std::abs(re) > std::numeric_limits<float>::max() ||
+                std::abs(im) > std::numeric_limits<float>::max())
+                return false;
+
+            result.set(i, j, Complex((float)re, (float)im));
+        }
+    }
+    return true;
+}
+
+// A / B = A * inverse(B)
+bool Matrix::divide(const Matrix& b, Matrix& result) const {
+    if (!canMultiply(b))
+        return false;       // wrong sizes
+
+    Matrix inv;
+    if (!b.inverse(inv))
+        return false;
+    return multiply(inv, result);
+}
+// End of Salma's part

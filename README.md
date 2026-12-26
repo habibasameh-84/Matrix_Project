@@ -62,9 +62,9 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 | Student name | Student ID | Class(es) / function(s) written | Test main file |
 |---|---|---|---|
 | Habiba Sameh | 2500333 | `Complex` (`Complex()`, `real`, `imag`, `+ - * /`, `magnitude`, `isZero`, `toString`), `Matrix` (`Matrix()`, `setSize`, `get`, `set`, `isSquare`, `sameSize`, `canMultiply`, `printMatrix`), `formatFloat`, `printError`, `runOperation`, `main` | `test_matrix_print.cpp` |
-| Shahd Mahmoud |  | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
-| Haneen Waleed |  | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
+| Shahd Mahmoud | 2500303 | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
+| Haneen Waleed | 2500390 | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
 | Malak Magdy | 2500903 | `multiply`, `power`, `parsePower` | `test_mul_pow.cpp` |
-| Reem |  | `DetComplex`, `determinant` | `test_det.cpp` |
-| Salma |  | `inverse`, `divide`, `exchange`, `divideRow`, `subtractRow` | `test_inv_div.cpp` |
+| Reem | 2501565 | `DetComplex`, `determinant` | `test_det.cpp` |
+| Salma | 2500261 | `inverse`, `divide`, `exchange`, `divideRow`, `subtractRow` | `test_inv_div.cpp` |
 

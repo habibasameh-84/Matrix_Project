@@ -61,14 +61,9 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 
 | Member | Work | Test file |
 |---|---|---|
-| Habiba | Matrix basics, Complex helpers, printing, main, runOperation | `test_matrix_print.cpp` |
+| Habiba Sameh | Matrix basics, Complex helpers, printing, main, runOperation | `test_matrix_print.cpp` |
 | Shahd | Parsing | `test_parse.cpp` |
 | Haneen | Add, subtract, transpose | `test_basic_ops.cpp` |
 | Malak | Multiply, power | `test_mul_pow.cpp` |
 | Reem | Determinant | `test_det.cpp` |
 | Salma | Inverse, divide | `test_inv_div.cpp` |
-
-## AI usage
-
-AI assistance (Claude) was used to write, assemble and review parts of the code and documentation.
-

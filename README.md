@@ -63,7 +63,7 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 |---|---|---|---|
 | Habiba Sameh | 2500333 | `Complex` (`Complex()`, `real`, `imag`, `+ - * /`, `magnitude`, `isZero`, `toString`), `Matrix` (`Matrix()`, `setSize`, `get`, `set`, `isSquare`, `sameSize`, `canMultiply`, `printMatrix`), `formatFloat`, `printError`, `runOperation`, `main` | `test_print.cpp` |
 | Shahd Mahmoud | 2500303 | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
-| Haneen Waleed | 2500390 | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
+| Haneen Waleed | 2500390 | `add`, `subtract`, `transpose` | `test_add_sub_transpose.cpp` |
 | Malak Magdy | 2500903 | `multiply`, `power`, `parsePower` | `test_mul_pow.cpp` |
 | Reem | 2501565 | `DetComplex`, `determinant` | `test_det.cpp` |
 | Salma | 2500261 | `inverse`, `divide`, `exchange`, `divideRow`, `subtractRow` | `test_inv_div.cpp` |

@@ -61,9 +61,7 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 
 | Member | Work | Test file |
 |---|---|---|
-| Habiba Sameh | class Complex: Complex()، real()، imag()، operator+، operator-، operator*، operator/، magnitude()، isZero()، toString()
-class Matrix: Matrix()، setSize()، get()، set()، isSquare()، sameSize()، canMultiply()، printMatrix()
-Functions: formatFloat()، printError()، runOperation()، main() | `test_matrix_print.cpp` |
+| Habiba | Matrix basics, Complex helpers, printing, main, runOperation | `test_matrix_print.cpp` |
 | Shahd | Parsing | `test_parse.cpp` |
 | Haneen | Add, subtract, transpose | `test_basic_ops.cpp` |
 | Malak | Multiply, power | `test_mul_pow.cpp` |

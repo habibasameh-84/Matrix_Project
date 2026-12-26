@@ -141,7 +141,7 @@ bool Matrix::power(int x, Matrix& result) const {
 
 void printError() { cout << "ERROR" << endl; }
 
-
+//Shahd's part
 bool Matrix::parse(const std::string& s) {
     if (s.size() < 2 || s[0] != '[' || s[s.size() - 1] != ']')
         return false;
@@ -181,6 +181,6 @@ bool Matrix::parse(const std::string& s) {
     cols = width;
     return true;
 }
-
+//End of Shahd's part
 
 

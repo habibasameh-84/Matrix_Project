@@ -182,5 +182,43 @@ bool Matrix::parse(const std::string& s) {
     return true;
 }
 //End of Shahd's part
+//Haneen's part (add, subtract, transpose)
+bool Matrix::add(const Matrix& b, Matrix& result) const {
+    if (!sameSize(b)) return false;
+
+    result.setSize(rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result.set(i, j, get(i, j) + b.get(i, j));
+        }
+    }
+    return true;
+}
+
+bool Matrix::subtract(const Matrix& b, Matrix& result) const {
+    if (!sameSize(b)) return false;
+
+    result.setSize(rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            result.set(i, j, get(i, j) - b.get(i, j));
+        }
+    }
+    return true;
+}
+
+void Matrix::transpose(Matrix& result) const {
+    // Use a temporary so that result can safely be *this
+    Matrix temp;
+    temp.setSize(cols, rows);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            temp.set(j, i, get(i, j));
+        }
+    }
+    result = temp;
+}
+//End of Haneen's part
+
 
 

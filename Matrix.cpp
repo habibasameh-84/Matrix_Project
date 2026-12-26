@@ -87,6 +87,48 @@ void Matrix::printMatrix() const {
     cout << ']' << endl;
 }
 
+bool runOperation(const Matrix& a, char op) {
+    Matrix b, result;
+    string line;
+
+    // operators that need a second matrix
+    if (op == '+' || op == '-' || op == '*' || op == '/') {
+        getline(cin, line);
+        if (!b.parse(line)) return false;
+
+        bool ok;
+        if (op == '+') ok = a.add(b, result);
+        else if (op == '-') ok = a.subtract(b, result);
+        else if (op == '*') ok = a.multiply(b, result);
+        else ok = a.divide(b, result);
+        if (!ok) return false;
+    }
+    else if (op == '^') {
+        int x;
+        getline(cin, line);
+        if (!parsePower(line, x)) return false;
+        if (!a.power(x, result)) return false;
+    }
+    else if (op == 'T') {
+        a.transpose(result);
+    }
+    else if (op == 'I') {
+        if (!a.inverse(result)) return false;
+    }
+    else if (op == 'D') {
+        Complex det;
+        if (!a.determinant(det)) return false;
+        cout << det.toString() << endl;   // a number, not a matrix
+        return true;
+    }
+    else {
+        return false;
+    }
+
+    result.printMatrix();
+    return true;
+}
+
 // malak part starts multiplication and power
 
 bool Matrix::multiply(const Matrix& b, Matrix& result) const {

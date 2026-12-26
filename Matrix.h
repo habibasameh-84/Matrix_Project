@@ -8,7 +8,7 @@ private:
     float re, im;
 public:
     Complex();
-    Complex(float r = 0, float i = 0);
+    Complex(float r, float i);
     float real() const;
     float imag() const;
     Complex operator+(const Complex& o) const;
@@ -55,4 +55,3 @@ bool parsePower(const std::string& s, int& x);
 bool runOperation(const Matrix& a, char op);
 void printError();
 
-#endif

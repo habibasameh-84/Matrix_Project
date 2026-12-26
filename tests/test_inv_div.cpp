@@ -1,3 +1,5 @@
+// 
+// Tests inverse and division of matrices
 #include <iostream>
 #include "Matrix.h"
 using namespace std;

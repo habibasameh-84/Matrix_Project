@@ -9,6 +9,10 @@ Complex::Complex() {
     re = 0;
     im = 0;
 }
+Complex::Complex(float r) {
+    re = r;
+    im = 0;
+}
 Complex::Complex(float r, float i) {
     re = r;
     im = i;

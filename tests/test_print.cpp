@@ -1,10 +1,10 @@
+//test_print.cpp 
+//Tests: size checks, Complex operators, printing and runOperation
 #include <iostream>
 #include <sstream>
 #include <string>
 #include "Matrix.h"
 using namespace std;
-
-/* Tests: size checks, Complex operators, printing and runOperation*/
 
 // prints PASS if the condition is true, otherwise FAIL
 void check(string name, bool ok) {

@@ -532,12 +532,12 @@ bool Matrix::inverse(Matrix& result) const {
         exchange(work, k, best, n);
         exchange(res, k, best, n);
 
-        // step 3: make the pivot = 1
+        // make the pivot = 1
         Number pivot = work[k][k];
         divideRow(work, k, pivot, n);
         divideRow(res, k, pivot, n);
 
-        // step 4: make the rest of the column = 0
+        // make the rest of the column = 0
         for (int i = 0; i < n; i++) {
             if (i != k) {
                 Number x = work[i][k];

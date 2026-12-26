@@ -61,10 +61,10 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 
 | Student name | Student ID | Class(es) / function(s) written | Test main file |
 |---|---|---|---|
-| Habiba | 2500333 | `Complex` (`Complex()`, `real`, `imag`, `+ - * /`, `magnitude`, `isZero`, `toString`), `Matrix` (`Matrix()`, `setSize`, `get`, `set`, `isSquare`, `sameSize`, `canMultiply`, `printMatrix`), `formatFloat`, `printError`, `runOperation`, `main` | `test_matrix_print.cpp` |
-| Shahd |  | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
-| Haneen |  | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
-| Malak |  | `multiply`, `power`, `parsePower` | `test_mul_pow.cpp` |
+| Habiba Sameh | 2500333 | `Complex` (`Complex()`, `real`, `imag`, `+ - * /`, `magnitude`, `isZero`, `toString`), `Matrix` (`Matrix()`, `setSize`, `get`, `set`, `isSquare`, `sameSize`, `canMultiply`, `printMatrix`), `formatFloat`, `printError`, `runOperation`, `main` | `test_matrix_print.cpp` |
+| Shahd Mahmoud |  | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
+| Haneen Waleed |  | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
+| Malak Magdy |  | `multiply`, `power`, `parsePower` | `test_mul_pow.cpp` |
 | Reem |  | `DetComplex`, `determinant` | `test_det.cpp` |
 | Salma |  | `inverse`, `divide`, `exchange`, `divideRow`, `subtractRow` | `test_inv_div.cpp` |
 

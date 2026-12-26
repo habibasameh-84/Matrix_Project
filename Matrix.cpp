@@ -87,4 +87,56 @@ void Matrix::printMatrix() const {
     cout << ']' << endl;
 }
 
+// malak part starts multiplication and power
+
+bool Matrix::multiply(const Matrix& b, Matrix& result) const {
+    if (!canMultiply(b)) return false;
+
+    // Use a temporary so that result can safely be *this or b
+    Matrix temp;
+    temp.setSize(rows, b.cols);
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < b.cols; j++) {
+            Complex sum(0, 0);
+            for (int k = 0; k < cols; k++) {
+                sum = sum + get(i, k) * b.get(k, j);
+            }
+            temp.set(i, j, sum);
+        }
+    }
+
+    result = temp;
+    return true;
+}
+
+bool Matrix::power(int x, Matrix& result) const {
+    if (!isSquare() || x < 0) return false;
+
+    // Start with the identity matrix, which is also the answer for x = 0
+    Matrix answer;
+    answer.setSize(rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            answer.set(i, j, Complex(i == j ? 1 : 0, 0));
+        }
+    }
+
+    // Exponentiation by squaring
+    Matrix base = *this;
+    while (x > 0) {
+        if (x % 2 == 1) {
+            if (!answer.multiply(base, answer)) return false;
+        }
+        x /= 2;
+        if (x > 0) {
+            if (!base.multiply(base, base)) return false;
+        }
+    }
+
+    result = answer;
+    return true;
+}
+// malak part ends
+
 void printError() { cout << "ERROR" << endl; }

@@ -8,7 +8,7 @@ private:
     float re, im;
 public:
     Complex();
-    Complex(float r, float i);
+    Complex(float r, float i = 0);
     float real() const;
     float imag() const;
     Complex operator+(const Complex& o) const;

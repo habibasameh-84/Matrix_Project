@@ -27,7 +27,6 @@ private:
     float real[MAX_SIZE][MAX_SIZE];
     float imag[MAX_SIZE][MAX_SIZE];
     int rows, cols;
-    void swapRows(int a, int b);
 public:
     Matrix();
     void setSize(int r, int c);

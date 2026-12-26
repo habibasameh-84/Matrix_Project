@@ -59,11 +59,12 @@ The program prints `ERROR` and exits for a badly written matrix, an unknown oper
 
 ## Work distribution
 
-| Member | Work | Test file |
-|---|---|---|
-| Habiba | Matrix basics, Complex helpers, printing, main, runOperation | `test_matrix_print.cpp` |
-| Shahd | Parsing | `test_parse.cpp` |
-| Haneen | Add, subtract, transpose | `test_basic_ops.cpp` |
-| Malak | Multiply, power | `test_mul_pow.cpp` |
-| Reem | Determinant | `test_det.cpp` |
-| Salma | Inverse, divide | `test_inv_div.cpp` |
+| Student name | Student ID | Class(es) / function(s) written | Test main file |
+|---|---|---|---|
+| Member 1 |  | `Complex` (`Complex()`, `real`, `imag`, `+ - * /`, `magnitude`, `isZero`, `toString`), `Matrix` (`Matrix()`, `setSize`, `get`, `set`, `isSquare`, `sameSize`, `canMultiply`, `printMatrix`), `formatFloat`, `printError`, `runOperation`, `main` | `test_matrix_print.cpp` |
+| Shahd |  | `Matrix::parse`, `Complex::parse`, `readNumber` | `test_parse.cpp` |
+| Haneen |  | `add`, `subtract`, `transpose` | `test_basic_ops.cpp` |
+| Malak |  | `multiply`, `power`, `parsePower` | `test_mul_pow.cpp` |
+| Reem |  | `DetComplex`, `determinant` | `test_det.cpp` |
+| Salma |  | `inverse`, `divide`, `exchange`, `divideRow`, `subtractRow` | `test_inv_div.cpp` |
+

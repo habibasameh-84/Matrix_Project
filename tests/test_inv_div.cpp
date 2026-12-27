@@ -1,4 +1,4 @@
-// test_print.cpp - written by Salma
+// written by Salma Ibrahim 2500261
 // Tests inverse and division of matrices
 #include <iostream>
 #include "Matrix.h"
